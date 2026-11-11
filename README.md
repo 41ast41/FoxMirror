@@ -21,7 +21,10 @@ Firefox profile ──(read a copy)──> FoxMirror helper ──(native messag
   Brave's own bookmark API, so the bookmark file can't be damaged. It only changes what
   differs (a sync with no changes writes nothing), and saves Brave's original bookmarks
   once before the first mirror. Extension ID: `hkecamkccjokecplmakgdmdndfgllnpf`.
-- **Installer** (coming later): `FoxMirror-Setup.exe`, per-user, no admin rights.
+- **Installer** (`installer/`): `FoxMirror-Setup-<version>.exe`. Installs per-user to
+  `%LOCALAPPDATA%\Programs\FoxMirror` with no admin rights, registers the helper with
+  Brave, Vivaldi, Chrome and Edge, and opens a short guide for adding the extension.
+  Uninstalling removes the registration too.
 
 Where things go in Brave:
 
@@ -39,16 +42,17 @@ Where things go in Brave:
 | Icon | Done (`assets/`) |
 | Helper | Working: finds profiles, reads bookmarks while Firefox is open, chunked messaging |
 | Extension | Working in Brave: mirrored 27,742 bookmarks / 1,255 folders exactly |
-| Installer | Not started |
+| Installer | Built (`tools/build-installer.ps1`); needs a first real install test |
 
-## Building the helper
+## Building
 
-Needs Rust (MSVC toolchain).
+Needs Rust (MSVC toolchain) and Inno Setup (`scoop install extras/inno-setup`).
 
 ```
-cd helper
-cargo build --release
+powershell -File tools/build-installer.ps1    # helper + dist/FoxMirror-Setup-<version>.exe
 ```
+
+The version comes from `extension/manifest.json` and must match `helper/Cargo.toml`.
 
 Testing commands:
 
