@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64">
+  <title>FoxMirror</title>
+  <defs>
+    <g id="lion">
+      <circle cx="32" cy="25" r="15" fill="#D9542B"/>
+      <circle cx="47" cy="25" r="6.5" fill="#D9542B"/>
+      <circle cx="44.1" cy="33.8" r="6.5" fill="#D9542B"/>
+      <circle cx="36.6" cy="39.3" r="6.5" fill="#D9542B"/>
+      <circle cx="27.4" cy="39.3" r="6.5" fill="#D9542B"/>
+      <circle cx="19.9" cy="33.8" r="6.5" fill="#D9542B"/>
+      <circle cx="17" cy="25" r="6.5" fill="#D9542B"/>
+      <circle cx="19.9" cy="16.2" r="6.5" fill="#D9542B"/>
+      <circle cx="27.4" cy="10.7" r="6.5" fill="#D9542B"/>
+      <circle cx="36.6" cy="10.7" r="6.5" fill="#D9542B"/>
+      <circle cx="44.1" cy="16.2" r="6.5" fill="#D9542B"/>
+      <circle cx="23" cy="14.5" r="3.6" fill="#F7B26A"/>
+      <circle cx="41" cy="14.5" r="3.6" fill="#F7B26A"/>
+      <ellipse cx="32" cy="26" rx="11.5" ry="12" fill="#F7B26A"/>
+      <ellipse cx="32" cy="32" rx="6.5" ry="4.8" fill="#FFF1DE"/>
+      <circle cx="27.5" cy="23.5" r="2.2" fill="#4A3B36"/>
+      <circle cx="36.5" cy="23.5" r="2.2" fill="#4A3B36"/>
+      <path d="M29.4 29 L34.6 29 L32 32 Z" fill="#4A3B36"/>
+    </g>
+  </defs>
+
+  <!-- Fox (the source) -->
+  <path d="M12 22 Q10 2 22 6 Q28 10 28 16 Z" fill="#F2843E"/>
+  <path d="M52 22 Q54 2 42 6 Q36 10 36 16 Z" fill="#F2843E"/>
+  <path d="M15 18 Q14 8 21 9 Q24 11 25 15 Z" fill="#FBD3B4"/>
+  <path d="M49 18 Q50 8 43 9 Q40 11 39 15 Z" fill="#FBD3B4"/>
+  <path d="M10 26 Q10 13 32 13 Q54 13 54 26 Q52 38 32 42 Q12 38 10 26 Z" fill="#F2843E"/>
+  <path d="M14 30 Q24 27 32 33 Q40 27 50 30 Q46 39 32 42 Q18 39 14 30 Z" fill="#FFF6EE"/>
+  <circle cx="24" cy="24" r="2.6" fill="#4A3B36"/>
+  <circle cx="40" cy="24" r="2.6" fill="#4A3B36"/>
+  <circle cx="24.9" cy="23.1" r="0.8" fill="#FFFFFF"/>
+  <circle cx="40.9" cy="23.1" r="0.8" fill="#FFFFFF"/>
+  <ellipse cx="32" cy="34.5" rx="2.4" ry="1.9" fill="#4A3B36"/>
+
+  <!-- Mirror line -->
+  <line x1="12" y1="45" x2="52" y2="45" stroke="#9AA3AF" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Lion (the reflection) -->
+  <use xlink:href="#lion" href="#lion" transform="translate(0,64.5) scale(1,-0.38)" opacity="0.38"/>
+</svg>
