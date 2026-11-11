@@ -38,7 +38,7 @@ Where things go in Brave:
 |---|---|
 | Icon | Done (`assets/`) |
 | Helper | Working: finds profiles, reads bookmarks while Firefox is open, chunked messaging |
-| Extension | Written and tested against a simulated browser; not yet tried in real Brave |
+| Extension | Working in Brave: mirrored 27,742 bookmarks / 1,255 folders exactly |
 | Installer | Not started |
 
 ## Building the helper
