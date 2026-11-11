@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "FoxMirror",
+  "version": "0.1.0",
+  "description": "Keeps this browser's bookmarks an exact copy of your Firefox bookmarks. Works offline.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "bookmarks",
+    "nativeMessaging",
+    "storage",
+    "unlimitedStorage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "FoxMirror",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwmIcUFuMh18Q6k/nM98dDNUk2KbSkg3XYAZejCChQ5tv+KkTsvLHtzGiGllB4pRrRUmkveO2PaDc/wtSukZ2coFsmrwVScpJiW3/KY6KJcWbQhAncZsaqXIQDt3NP5Io2tD0hQH3+yrjhwp6ODfTM7Kb+03LMUQFI4nCp4NRjNrvKPVDIZzlweLhs7b5REigNQIiwRjOrwiQJgmUMU6geIpf0oXCi24jzSIHP05XGPj1hMeJw/MUOFUVq5E0q+ahlK3ul65jLx/B5HoY9q1qEhBOOG9P1INIr8hbocgYGapTH4ZwhoYuOGZ+SBRtkWHTeKF/9OrlPRjq7OU5doFP7wIDAQAB"
+}

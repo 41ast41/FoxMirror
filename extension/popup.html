@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FoxMirror</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" width="32" height="32" alt="">
+    <h1>FoxMirror</h1>
+    <span id="pill" class="pill">Off</span>
+  </header>
+
+  <section class="card" id="statusCard">
+    <p id="statusText" class="status">Loading…</p>
+    <p id="statusDetail" class="detail"></p>
+    <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
+  </section>
+
+  <section id="confirmBox" class="card warn" hidden>
+    <p><strong>This replaces all bookmarks in this browser with your Firefox bookmarks.</strong></p>
+    <p class="detail">Your current bookmarks are saved first, and you can export them below at any time.</p>
+    <div class="row">
+      <button id="confirmYes" class="primary">Replace bookmarks</button>
+      <button id="confirmNo">Cancel</button>
+    </div>
+  </section>
+
+  <div class="row" id="actions">
+    <button id="startBtn" class="primary" hidden>Start mirroring</button>
+    <button id="syncBtn" class="primary" hidden>Sync now</button>
+  </div>
+
+  <section class="settings">
+    <label>
+      <span>Firefox profile</span>
+      <select id="profile"><option value="">Default Firefox profile</option></select>
+    </label>
+    <label>
+      <span>Check for changes every</span>
+      <select id="interval">
+        <option value="1">1 minute</option>
+        <option value="5">5 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+        <option value="60">1 hour</option>
+      </select>
+    </label>
+    <label class="toggle">
+      <span>Mirroring</span>
+      <input type="checkbox" id="enabled">
+    </label>
+  </section>
+
+  <section class="footer">
+    <button id="backupBtn" class="link" hidden>Export my original bookmarks</button>
+    <p class="detail">Turn off bookmark syncing in Brave Sync or Vivaldi Sync, or it may bring old bookmarks back.</p>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

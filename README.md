@@ -17,9 +17,20 @@ Firefox profile ──(read a copy)──> FoxMirror helper ──(native messag
 - **Helper** (`helper/`): a small Windows program. The browser starts it only when the
   extension asks for bookmarks; it copies `places.sqlite` to a temp folder, reads the
   copy, sends the tree, and exits. Nothing runs in the background.
-- **Extension** (`extension/`, coming next): replaces Brave's bookmarks with the Firefox
-  tree using Brave's own bookmark API, so the bookmark file can't be damaged.
+- **Extension** (`extension/`): makes Brave's bookmarks match the Firefox tree using
+  Brave's own bookmark API, so the bookmark file can't be damaged. It only changes what
+  differs (a sync with no changes writes nothing), and saves Brave's original bookmarks
+  once before the first mirror. Extension ID: `hkecamkccjokecplmakgdmdndfgllnpf`.
 - **Installer** (coming later): `FoxMirror-Setup.exe`, per-user, no admin rights.
+
+Where things go in Brave:
+
+| Firefox | Brave |
+|---|---|
+| Bookmarks Toolbar | Bookmarks bar |
+| Bookmarks Menu | "Bookmarks Menu" folder inside Other bookmarks |
+| Other Bookmarks | Other bookmarks |
+| Mobile Bookmarks | Mobile bookmarks |
 
 ## Status
 
@@ -27,7 +38,7 @@ Firefox profile ──(read a copy)──> FoxMirror helper ──(native messag
 |---|---|
 | Icon | Done (`assets/`) |
 | Helper | Working: finds profiles, reads bookmarks while Firefox is open, chunked messaging |
-| Extension | Not started |
+| Extension | Written and tested against a simulated browser; not yet tried in real Brave |
 | Installer | Not started |
 
 ## Building the helper
@@ -45,7 +56,17 @@ Testing commands:
 foxmirror-host --list            # profiles found
 foxmirror-host --dump            # summary of the default Firefox profile
 node tools/nm-test.mjs <exe>     # talks to the helper like a browser would
+node tools/mirror-test.mjs [exe] # mirroring logic against a simulated browser
+node tools/extension-key.mjs     # prints the extension ID
 ```
+
+## Trying the extension (before the installer exists)
+
+1. Build the helper, then register it: `foxmirror-host --register hkecamkccjokecplmakgdmdndfgllnpf`
+2. In Brave, open `brave://extensions`, turn on Developer mode, click **Load unpacked**, pick `extension/`.
+3. Click the FoxMirror icon and **Start mirroring**.
+
+Undo with `foxmirror-host --unregister` and removing the extension.
 
 ## Notes
 
