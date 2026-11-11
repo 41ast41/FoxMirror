@@ -42,7 +42,7 @@ Where things go in Brave:
 | Icon | Done (`assets/`) |
 | Helper | Working: finds profiles, reads bookmarks while Firefox is open, chunked messaging |
 | Extension | Working in Brave: mirrored 27,742 bookmarks / 1,255 folders exactly |
-| Installer | Built (`tools/build-installer.ps1`); needs a first real install test |
+| Installer | Working: installed, registered, extension loaded from the install folder and syncing |
 
 ## Building
 
